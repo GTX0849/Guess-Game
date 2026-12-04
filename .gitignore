@@ -1,0 +1,11 @@
+# Local tool settings
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

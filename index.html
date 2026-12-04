@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#16101f" />
+  <title>Reveal the Star – Indian Actor Guessing Game</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <!-- Start screen: set up teams -->
+    <section id="screen-start" class="screen active" aria-labelledby="title">
+      <div class="hero">
+        <div class="logo" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+        <h1 id="title">Reveal the <em>Star</em></h1>
+        <p class="tagline">Nine cubes. One hidden Indian star. Which team knows their cinema?</p>
+        <ol class="rules">
+          <li>Teams take turns. A star's photo is hidden behind <strong>9 cubes</strong> in the box.</li>
+          <li>Tap a cube to reveal that part of the photo.</li>
+          <li>Guess early for more points: each cube opened costs <strong>10</strong>.</li>
+        </ol>
+
+        <form class="setup" id="setup">
+          <div class="setup-head">
+            <h2>Teams</h2>
+            <button type="button" id="btn-add-team" class="btn btn-small">+ Add team</button>
+          </div>
+          <ul class="team-list" id="team-list"></ul>
+
+          <fieldset class="turns">
+            <legend>Turns per team</legend>
+            <label><input type="radio" name="turns" value="3" /><span>3</span></label>
+            <label><input type="radio" name="turns" value="5" checked /><span>5</span></label>
+            <label><input type="radio" name="turns" value="10" /><span>10</span></label>
+          </fieldset>
+
+          <button id="btn-start" type="submit" class="btn btn-primary" disabled>Loading stars…</button>
+          <p id="start-error" class="error" role="alert"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Game screen -->
+    <section id="screen-game" class="screen" aria-label="Game">
+      <header class="hud">
+        <div class="hud-top">
+          <span class="round-label">Round <strong id="hud-round">1/10</strong></span>
+          <button type="button" id="btn-quit" class="btn btn-small btn-quiet">End game</button>
+        </div>
+        <ol class="scoreboard" id="scoreboard" aria-label="Scores"></ol>
+      </header>
+
+      <div class="play">
+        <div class="box-wrap">
+          <div class="box" id="box">
+            <div class="stage" id="stage">
+              <img id="actor-img" alt="" draggable="false" />
+              <div class="loader" id="loader" aria-hidden="true"><div></div></div>
+              <div class="grid" id="grid" role="group" aria-label="Cubes hiding the photo"></div>
+            </div>
+          </div>
+          <p class="worth">This guess is worth <strong id="worth">100</strong> pts</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="question"><span id="turn-name" class="turn-name">Team 1</span>, who is this star?</h2>
+          <div class="options" id="options"></div>
+
+          <div class="result" id="result" hidden>
+            <p class="result-title" id="result-title"></p>
+            <p class="result-name" id="result-name"></p>
+            <p class="result-meta" id="result-meta"></p>
+            <button id="btn-next" class="btn btn-primary">Next →</button>
+            <p class="credit">Photo: <a id="credit-link" href="#" target="_blank" rel="noopener">Wikipedia / Wikimedia Commons</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- End screen -->
+    <section id="screen-end" class="screen" aria-labelledby="end-title">
+      <div class="hero">
+        <div class="trophy" aria-hidden="true">🏆</div>
+        <h1 id="end-title">Team 1 wins!</h1>
+        <ol class="leaderboard" id="leaderboard"></ol>
+        <div class="end-actions">
+          <button id="btn-again" class="btn btn-primary">Play again</button>
+          <button id="btn-new" class="btn btn-ghost">Change teams</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="actors.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
