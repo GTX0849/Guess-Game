@@ -9,3 +9,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .vscode/
+.data/
+node_modules/
+.env*
+!.env.example
+.vercel/
