@@ -1,4 +1,4 @@
-# CUCS@Yeshwanthpur – Games
+# OBT@Yeshwanthpur – Games
 
 Team games for the event, with one shared leaderboard:
 

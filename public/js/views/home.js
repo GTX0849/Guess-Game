@@ -4,7 +4,8 @@ import { esc, teamStyle } from "../ui.js";
 export default async function home(el) {
   el.innerHTML = `
     <section class="home-hero">
-      <h1>CUCS@<wbr />Yeshwanthpur</h1>
+      <h1>OBT@<wbr />Yeshwanthpur</h1>
+      <p class="tagline">Team Building Activity</p>
       <p>Pick a game to play</p>
     </section>
 
